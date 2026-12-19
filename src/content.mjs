@@ -11,7 +11,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/john-surles-650a16389/',
 };
 
-export const about = 'I’m a Computer Science student at Virginia Tech, graduating in May 2028, focused on **backend and full-stack development**. I led one of three student groups in Virginia Tech’s VTURCS undergraduate research lab. I’m interested in how to verify that an AI agent actually finished its work, especially when it uses multiple tools or has to recover from an interruption.';
+export const about = "I’m John, a junior studying computer science at Virginia Tech. I’m interested in backend and full-stack development, AI systems, and automation. Right now, I’m building tools that make everyday work easier and exploring how to make AI agents more reliable. I’m looking for software engineering internships and opportunities to get more involved in AI research.";
 
 // First-screen proof points; each links to its evidence further down.
 export const highlights = [
