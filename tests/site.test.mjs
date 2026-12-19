@@ -12,7 +12,7 @@ const read = p => readFile(join(dist, p), 'utf8');
 
 test('Every internal link, anchor, asset, and redirect target exists', async () => {
  const htmlFiles = (await files(dist)).filter(p => p.endsWith('.html'));
- assert.equal(htmlFiles.length, 12);
+ assert.equal(htmlFiles.length, 16);
  for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const paths = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]);
@@ -56,7 +56,7 @@ test('Recruiter facts and every merged contribution are present and linked', asy
  const home = await read('index.html');
  assert.ok(!/\bpaid\b|Summer 2027/i.test(home), 'Availability is general: any term, not specifically paid');
  const homeText = home.replace(/<[^>]+>/g, '');
- for (const fact of ['winter, spring, or summer', 'Remote or in-person', 'May 2028', '1,000+', '3,000+', 'Procentrix', '7 merged pull requests', 'one of three student groups under faculty supervision']) assert.ok(homeText.includes(fact), `Profile is missing ${fact}`);
+ for (const fact of ['winter, spring, or summer', 'Remote or in-person', 'May 2028', '1,000+', '4,000+', 'Procentrix', '7 merged pull requests', 'one of three student groups under faculty supervision', 'AI Systems Projects', 'Software Engineering Projects', '1,100', 'human-reviewed relevance labels']) assert.ok(homeText.includes(fact), `Profile is missing ${fact}`);
  // Emphasis markers are converted, never shown raw, and used sparingly (at most two per line).
  const oss = await read('oss/index.html');
  for (const html of [home, oss]) {
@@ -71,4 +71,18 @@ test('Recruiter facts and every merged contribution are present and linked', asy
  assert.ok(!home.includes('github.com/0utsights/issue-proof'), 'Issue Proof is private');
  const pdf = await readFile(join(dist, 'John-Surles-Resume.pdf')); assert.equal(pdf.subarray(0, 4).toString(), '%PDF');
  assert.equal((await readFile(join(dist, 'CNAME'), 'utf8')).trim(), 'johnsurles.com');
+});
+
+
+test('Research and AI systems disclosures are specific and safe to publish', async () => {
+ const home = await read('index.html');
+ const oss = await read('oss/index.html');
+ for (const name of ['contextual-vocabulary', 'canvas-anki-ai', 'practice-redirect']) {
+  assert.ok(home.includes('id="' + name + '"'), 'Missing project: ' + name);
+  assert.ok(oss.includes('https://github.com/0utsights/' + (name === 'contextual-vocabulary' ? 'obsidian-' : '') + name));
+ }
+ assert.match(home, /measured ranking quality, not student placement/);
+ assert.match(home, /does not yet support end-to-end generation or automatic Anki write-back/);
+ assert.match(home, /4,000\+ downloads on Modrinth/);
+ assert.ok(!/github\.com\/0utsights\/(?:job-proof|issue-proof)|codex-history|pc-wipe-chat-backup|codex:\/\/|\.personal-system/i.test(home + oss));
 });

@@ -11,17 +11,20 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/john-surles-650a16389/',
 };
 
-export const about = 'I’m a Computer Science student at Virginia Tech, graduating in May 2028, focused on **backend and full-stack development**. I currently lead one of three student groups in Virginia Tech’s VTURCS undergraduate research lab.';
+export const about = 'I’m a Computer Science student at Virginia Tech, graduating in May 2028, focused on **backend and full-stack development**. I led one of three student groups in Virginia Tech’s VTURCS undergraduate research lab. I’m interested in how to verify that an AI agent actually finished its work, especially when it uses multiple tools or has to recover from an interruption.';
 
 // First-screen proof points; each links to its evidence further down.
 export const highlights = [
   ['Software engineering intern at Procentrix, summer 2026', '/#procentrix'],
   // {count} and {others} are filled in from the contributions list at build time.
   ['**{count} merged pull requests** to Microsoft PowerToys, OpenTelemetry, NASA-AMMOS MMGIS, and {others} other projects', '/oss/'],
-  ['Built Deepwoken.trade (**1,000+ users**) and LegendWatch (**3,000+ downloads**)', '/#projects'],
+  ['Compared retrieval methods on **1,100** student-opportunity pairs', '/#research'],
+  ['Built source-linked learning tools and an agent workflow prototype', '/#ai-systems'],
+  ['Built Deepwoken.trade (**1,000+ users**) and LegendWatch (**4,000+ Modrinth downloads**)', '/#projects'],
 ];
 
 export const lookingFor = [
+  'Undergraduate research in AI agent evaluation, human oversight, and reliable automation.',
   'Software engineering internships for winter, spring, or summer terms.',
   'Remote or in-person. For in-person roles, Northern Virginia / Washington, DC preferred; open to relocation across the U.S.',
 ];
@@ -31,23 +34,49 @@ export const experience = [
     id: 'procentrix', role: 'Software Engineering Intern', org: 'Procentrix', date: 'June–August 2026',
     points: [
       'Built a reusable **Node.js / TypeScript** backend template with **SQL Server** and separate data-access and service layers.',
-      'Implemented **REST APIs** with **authentication, authorization**, input validation, and database access safeguards.',
-      'Developed a **React** financial risk assessment interface with **Dataverse**, Fluent UI, and reusable master-detail components.',
+      'Implemented role-based access in a **Node.js API**, with admin-only account management and account-lifecycle checks against local **SQL Server**.',
+      'Built refresh-safe **React / TypeScript** editors across six broker-dealer workflows using reusable Fluent UI forms and **Dataverse** lookups; smoke-tested direct edit routes.',
       'Published a **Claude Code** plugin marketplace for the engineering team, sharing **React/TypeScript** scaffolding and Dataverse authentication guidance.',
     ],
   },
   {
-    id: 'research', role: 'Undergraduate Researcher & Group Lead', org: 'Virginia Tech · VTURCS Undergraduate Research Lab', date: 'September 2026–Present',
+    id: 'research', role: 'Undergraduate Researcher', org: 'Virginia Tech · VTURCS Undergraduate Research Lab', date: 'Fall 2026',
     points: [
-      'Developing a **semantic search** and matching system for student research opportunities.',
-      'Leading one of three student groups under faculty supervision.',
-      'Planned work: system testing, evaluation, and preparation for publication.',
+      'Led one of three student groups under faculty supervision, evaluating search methods for matching undergraduates to faculty research opportunities.',
+      'Compared **BM25**, MiniLM embeddings, and a fixed hybrid ranker using 44 Virginia Tech research opportunities and 25 synthetic student profiles.',
+      'Evaluated top-five ranking quality (nDCG@5) on **1,100** candidate pairs using human-reviewed relevance labels. The study measured ranking quality, not student placement.',
     ],
   },
 ];
 
-// Own projects. Lower bounds, not live counters: LegendWatch has 2,948 downloads on Modrinth alone
-// (2026-09-30) plus CurseForge.
+// Published counts below are conservative lower bounds, not live counters.
+export const aiSystems = [
+  {
+    id: 'agent-workflow-evaluation', name: 'Agent Workflow Evaluation', date: 'Prototype', stack: 'Local workflow orchestration, evaluation, human review',
+    summary: 'A local prototype for exploring how to verify multi-step AI agent workflows.',
+    points: [
+      'Separates preparation from action and requires evidence before treating a step as complete.',
+      'Explores how to resume interrupted work without repeating it and where to stop for human approval.',
+    ],
+    links: [],
+  },
+  {
+    id: 'canvas-anki-ai', name: 'Canvas Anki AI', date: 'Prototype', stack: 'Python, Anki, document extraction',
+    summary: 'A desktop prototype for extracting course evidence and validating source-linked flashcard draft formats.',
+    points: [
+      'Separates assignment prompts from answer evidence so suggested cards can be checked against the original course material.',
+      'The prototype does not yet support end-to-end generation or automatic Anki write-back.',
+    ],
+    links: [['GitHub', 'https://github.com/0utsights/canvas-anki-ai']],
+  },
+  {
+    id: 'contextual-vocabulary', name: 'Contextual Vocabulary', date: 'Released', stack: 'Obsidian, TypeScript',
+    summary: 'An Obsidian community plugin that defines highlighted words in context and links them to a shared dictionary.',
+    points: ['Reuses entries rather than creating duplicates and keeps an alphabetical index.'],
+    links: [['Community plugin', 'https://community.obsidian.md/plugins/contextual-vocabulary'], ['GitHub', 'https://github.com/0utsights/obsidian-contextual-vocabulary']],
+  },
+];
+
 export const projects = [
   {
     id: 'deepwoken-trade', name: 'Deepwoken.trade', date: 'June 2026–Present', stack: 'Next.js, TypeScript, PostgreSQL, Prisma, Docker, Terraform',
@@ -59,13 +88,19 @@ export const projects = [
     links: [['Live site', 'https://deepwoken.trade']], note: 'Source code is private.',
   },
   {
-    id: 'legendwatch', name: 'LegendWatch', date: 'March 2026–Present', stack: 'Java, Fabric API, Gradle',
-    summary: 'A **Java** Minecraft client mod for the Hoplite server with **3,000+ downloads** across Modrinth and CurseForge.',
+    id: 'legendwatch', name: 'LegendWatch', date: 'Released in 2026', stack: 'Java, Fabric API, Gradle',
+    summary: 'A **Java** Minecraft client mod for the Hoplite server with **4,000+ downloads on Modrinth**.',
     points: [
       'Parses public chat events into match state and shows which players hold legendary items in nametags and the tab list.',
-      'Marks predicted item transfers separately from observed crafting events, and clears state when a match ends.',
+      'I built and released the mod, then handed off maintenance.',
     ],
     links: [['GitHub', 'https://github.com/0utsights/LegendWatch'], ['Modrinth', 'https://modrinth.com/mod/legendwatch'], ['CurseForge', 'https://www.curseforge.com/minecraft/mc-mods/legendwatch']],
+  },
+  {
+    id: 'practice-redirect', name: 'Practice Redirect', date: 'Released', stack: 'Firefox/LibreWolf WebExtension',
+    summary: 'A desktop browser extension that turns a YouTube visit into the next unfinished coding exercise.',
+    points: ['Selects the next NeetCode 150 exercise or an unattempted free LeetCode Easy locally, with no separate backend.'],
+    links: [['GitHub', 'https://github.com/0utsights/practice-redirect']],
   },
   {
     id: 'aeyori', name: 'Aeyori', date: 'March 2026–Present', stack: 'Python, FastAPI, EasyOCR, Selenium, PostgreSQL',
